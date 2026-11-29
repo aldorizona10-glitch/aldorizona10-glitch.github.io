@@ -72,7 +72,17 @@ type Dict = {
     education: string;
     press: string;
     pressLink: string;
-    speaking: { title: string; text: string; talk: string; alt: string; caption: string };
+    moments: {
+      title: string;
+      text: string;
+      detail: string;
+      img: string;
+      w: number;
+      h: number;
+      alt: string;
+      caption: string;
+      links?: { label: string; href: string }[];
+    }[];
   };
   contact: {
     title: string;
@@ -251,13 +261,32 @@ const en: Dict = {
     education: 'Sarjana Hukum (S.H.), Constitutional Law, UIN Imam Bonjol Padang. Graduated 2026.',
     press: 'ReWork Academy told the story of a constitutional-law student who found a Grok vulnerability.',
     pressLink: 'Read the feature',
-    speaking: {
-      title: 'Speaking',
-      text: 'Speaker at an AI training on academic writing for students of the Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang. Two sessions, on 17 and 19 November 2026, with more than 100 and about 80 participants.',
-      talk: 'Talk: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly).',
-      alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
-      caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
-    },
+    moments: [
+      {
+        title: 'Competition',
+        text: 'National finalist at OASE III PTKIN 2026, the Ministry of Religious Affairs olympiad for Islamic state universities, in the Halal Product Technology and Food Security track. One of eight finalist teams, after placing third in the national preliminary round. 54 universities took part.',
+        detail: 'Team RANJAPI, UIN Imam Bonjol Padang. I was responsible for the technology: ranjapi.com, a halal traceability site with batch QR checks and a SHA-256 hash chain that shows when a record has been changed.',
+        img: 'oase-final-2026',
+        w: 540,
+        h: 480,
+        alt: 'Team RANJAPI presenting to the judges at the OASE III PTKIN 2026 final.',
+        caption: 'Final presentation, UIN Sunan Kalijaga Yogyakarta, November 2026.',
+        links: [
+          { label: 'ranjapi.com', href: 'https://ranjapi.com' },
+          { label: 'Tribun Padang coverage', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+        ],
+      },
+      {
+        title: 'Speaking',
+        text: 'Speaker at an AI training on academic writing for students of the Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang. Two sessions, on 17 and 19 November 2026, with more than 100 and about 80 participants.',
+        detail: 'Talk: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly).',
+        img: 'talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
+        caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+      },
+    ],
   },
   contact: {
     title: 'Hiring, or have a workflow to automate?',
@@ -433,13 +462,32 @@ const id: Dict = {
     education: 'Sarjana Hukum (S.H.), Hukum Tata Negara, UIN Imam Bonjol Padang. Lulus 2026.',
     press: 'ReWork Academy menceritakan kisah mahasiswa hukum tata negara yang menemukan kerentanan di Grok.',
     pressLink: 'Baca liputannya',
-    speaking: {
-      title: 'Pemateri',
-      text: 'Pemateri pelatihan pemanfaatan AI untuk penulisan karya ilmiah bagi mahasiswa Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang. Dua sesi, pada 17 dan 19 November 2026, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
-      talk: 'Materi: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur”.',
-      alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
-      caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
-    },
+    moments: [
+      {
+        title: 'Kompetisi',
+        text: 'Finalis nasional OASE III PTKIN 2026, olimpiade Kementerian Agama untuk perguruan tinggi keagamaan Islam negeri, bidang Teknologi Produk Halal dan Ketahanan Pangan Halal. Satu dari delapan tim finalis, setelah meraih peringkat 3 seleksi penyisihan nasional. Ajang ini diikuti 54 PTKIN.',
+        detail: 'Tim RANJAPI, UIN Imam Bonjol Padang. Saya penanggung jawab bidang teknologi: ranjapi.com, situs ketertelusuran halal dengan verifikasi QR per batch dan rantai hash SHA-256 yang menunjukkan bila sebuah catatan diubah.',
+        img: 'oase-final-2026',
+        w: 540,
+        h: 480,
+        alt: 'Tim RANJAPI presentasi di depan dewan juri pada final OASE III PTKIN 2026.',
+        caption: 'Presentasi final, UIN Sunan Kalijaga Yogyakarta, November 2026.',
+        links: [
+          { label: 'ranjapi.com', href: 'https://ranjapi.com' },
+          { label: 'Liputan Tribun Padang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+        ],
+      },
+      {
+        title: 'Pemateri',
+        text: 'Pemateri pelatihan pemanfaatan AI untuk penulisan karya ilmiah bagi mahasiswa Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang. Dua sesi, pada 17 dan 19 November 2026, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
+        detail: 'Materi: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur”.',
+        img: 'talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
+        caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+      },
+    ],
   },
   contact: {
     title: 'Sedang merekrut, atau punya alur kerja yang ingin diotomasi?',

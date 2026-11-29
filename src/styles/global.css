@@ -1260,6 +1260,17 @@ a {
   color: var(--ink);
   font-weight: 600;
 }
+.about__story .talk__links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--marker);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.talk + .talk {
+  margin-top: 28px;
+}
 .about__story .talk__where {
   font-size: 0.9em;
 }
