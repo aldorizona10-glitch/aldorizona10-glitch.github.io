@@ -1226,6 +1226,48 @@ a {
   font-weight: 600;
   color: var(--ink);
 }
+/* speaking */
+.talk {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.talk__title {
+  font-size: var(--step-1);
+  font-weight: 750;
+  margin-bottom: 16px;
+}
+.talk__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: start;
+}
+.talk__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.about__story .talk__body p {
+  margin-top: 0;
+}
+.about__story .talk__body p + p {
+  margin-top: 12px;
+}
+.about__story .talk__talk {
+  color: var(--ink);
+  font-weight: 600;
+}
+.about__story .talk__where {
+  font-size: 0.9em;
+}
+@media (max-width: 560px) {
+  .talk__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .about__steps {
   position: sticky;
   top: calc(var(--top-h) + 32px);

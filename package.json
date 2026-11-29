@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Aldo Rizona, AI and automation engineer in Padang, Indonesia.",
+  "description": "Portfolio of Aldo Rizona, law graduate and security researcher in Padang, Indonesia.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

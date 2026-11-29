@@ -72,6 +72,7 @@ type Dict = {
     education: string;
     press: string;
     pressLink: string;
+    speaking: { title: string; text: string; talk: string; alt: string; caption: string };
   };
   contact: {
     title: string;
@@ -90,9 +91,9 @@ const en: Dict = {
   htmlLang: 'en',
   ogLocale: 'en_US',
   meta: {
-    title: 'Aldo Rizona, AI and automation engineer',
+    title: 'Aldo Rizona, law graduate and security researcher',
     description:
-      'AI and automation engineer in Padang, Indonesia. LLM tools that quote their sources, agents that ask before they act, a $2,500 bounty from X/xAI, and 7 pull requests merged into WordPress.',
+      'Law graduate (S.H.) in Padang, Indonesia, working on security research and AI tools. A $2,500 bounty from X/xAI, 7 pull requests merged into WordPress, and AI tools that quote their sources.',
     ogAlt: 'Aldo Rizona. AI that shows its work, and asks before it acts.',
   },
   a11y: {
@@ -107,7 +108,7 @@ const en: Dict = {
   hero: {
     lines: ['AI that shows', 'its work, and asks', 'before it acts.'],
     intro:
-      'I’m Aldo Rizona, an AI and automation engineer in Padang, Indonesia. I write the spec and the checks, AI coding agents do much of the building, and I own the review, the tests and what ships.',
+      'I’m Aldo Rizona, a Constitutional Law graduate (S.H., 2026) in Padang, Indonesia. I look for security flaws and build AI tools. I write the spec and the checks, AI coding agents do much of the building, and I own the review, the tests and what ships.',
     ctaWork: 'See the work',
     ctaEmail: 'Email me',
   },
@@ -235,7 +236,7 @@ const en: Dict = {
   },
   about: {
     title: 'I read systems the way I read statutes.',
-    lead: 'I studied Constitutional Law at UIN Imam Bonjol Padang. Law trained one habit I use every day: read a rule to find what it forgot to say.',
+    lead: 'I graduated in Constitutional Law from UIN Imam Bonjol Padang. Law trained one habit I use every day: read a rule to find what it forgot to say.',
     body: [
       'The article that omits a condition. The definition drawn too narrowly. The procedure that never says who verifies. Software reads the same way. An API is a set of rules about who may reach what, and an AI agent is a set of rules about what it may do without asking.',
       'That is why the tools I build quote their evidence and stop for a person before acting. It is also how I found the bug X/xAI paid for. All of it is self-taught, and built from Padang.',
@@ -247,13 +248,20 @@ const en: Dict = {
       { title: 'Review and test', text: 'I read the changes, run the tests, and try to break it.' },
       { title: 'Ship and own it', text: 'If it fails in production, that is on me, not the model.' },
     ],
-    education: 'Sarjana Hukum (Bachelor of Law), Constitutional Law, UIN Imam Bonjol Padang, 2022 to 2026.',
+    education: 'Sarjana Hukum (S.H.), Constitutional Law, UIN Imam Bonjol Padang. Graduated 2026.',
     press: 'ReWork Academy told the story of a constitutional-law student who found a Grok vulnerability.',
     pressLink: 'Read the feature',
+    speaking: {
+      title: 'Speaking',
+      text: 'Speaker at an AI training on academic writing for students of the Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang. Two sessions, on 17 and 19 November 2026, with more than 100 and about 80 participants.',
+      talk: 'Talk: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly).',
+      alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
+      caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+    },
   },
   contact: {
     title: 'Hiring, or have a workflow to automate?',
-    text: 'I’m open to full-time AI and automation roles, remote or in Indonesia, and to freelance projects. Email is the fastest way to reach me.',
+    text: 'I’m open to roles in compliance, data protection, security research, and AI and automation, remote or in Indonesia, and to freelance projects. Email is the fastest way to reach me.',
     copy: 'Copy email',
     copied: 'Copied',
     elsewhere: 'Elsewhere',
@@ -265,9 +273,9 @@ const id: Dict = {
   htmlLang: 'id',
   ogLocale: 'id_ID',
   meta: {
-    title: 'Aldo Rizona, AI & automation engineer',
+    title: 'Aldo Rizona, Sarjana Hukum dan peneliti keamanan',
     description:
-      'AI & automation engineer di Padang. Tool LLM yang mengutip sumbernya, agen yang bertanya sebelum bertindak, bounty $2.500 dari X/xAI, dan 7 pull request yang di-merge ke WordPress.',
+      'Sarjana Hukum (S.H.) di Padang yang menekuni riset keamanan dan tool AI. Bounty $2.500 dari X/xAI, 7 pull request yang di-merge ke WordPress, dan tool AI yang mengutip sumbernya.',
     ogAlt: 'Aldo Rizona. AI yang menunjukkan buktinya, dan bertanya sebelum bertindak.',
   },
   a11y: {
@@ -282,7 +290,7 @@ const id: Dict = {
   hero: {
     lines: ['AI yang menunjukkan', 'buktinya, dan bertanya', 'sebelum bertindak.'],
     intro:
-      'Saya Aldo Rizona, AI & automation engineer di Padang. Saya menulis spesifikasi dan cara mengujinya, agen AI mengerjakan sebagian besar kodenya, dan saya yang memegang review, pengujian, dan apa yang dirilis.',
+      'Saya Aldo Rizona, Sarjana Hukum (S.H.) lulusan Hukum Tata Negara 2026, di Padang. Saya mencari celah keamanan dan membangun tool AI. Saya menulis spesifikasi dan cara mengujinya, agen AI mengerjakan sebagian besar kodenya, dan saya yang memegang review, pengujian, dan apa yang dirilis.',
     ctaWork: 'Lihat karya',
     ctaEmail: 'Kirim email',
   },
@@ -410,7 +418,7 @@ const id: Dict = {
   },
   about: {
     title: 'Saya membaca sistem seperti membaca undang-undang.',
-    lead: 'Saya kuliah Hukum Tata Negara di UIN Imam Bonjol Padang. Ilmu hukum menanamkan satu kebiasaan yang saya pakai setiap hari: membaca aturan untuk menemukan apa yang lupa diatur.',
+    lead: 'Saya lulusan Hukum Tata Negara UIN Imam Bonjol Padang. Ilmu hukum menanamkan satu kebiasaan yang saya pakai setiap hari: membaca aturan untuk menemukan apa yang lupa diatur.',
     body: [
       'Pasal yang melewatkan satu kondisi. Definisi yang ditarik terlalu sempit. Prosedur yang tidak pernah menyebut siapa yang memverifikasi. Perangkat lunak dibaca dengan cara yang sama. API adalah aturan tentang siapa boleh menjangkau apa, dan agen AI adalah aturan tentang apa yang boleh ia lakukan tanpa bertanya.',
       'Karena itu tool yang saya bangun selalu mengutip buktinya dan berhenti menunggu manusia sebelum bertindak. Dengan cara yang sama saya menemukan bug yang dibayar X/xAI. Semuanya saya pelajari sendiri, dan dikerjakan dari Padang.',
@@ -422,13 +430,20 @@ const id: Dict = {
       { title: 'Review dan uji', text: 'Saya membaca perubahannya, menjalankan tes, dan mencoba merusaknya.' },
       { title: 'Rilis dan bertanggung jawab', text: 'Kalau gagal di produksi, itu tanggung jawab saya, bukan modelnya.' },
     ],
-    education: 'Sarjana Hukum (S.H.), Hukum Tata Negara, UIN Imam Bonjol Padang, 2022 sampai 2026.',
+    education: 'Sarjana Hukum (S.H.), Hukum Tata Negara, UIN Imam Bonjol Padang. Lulus 2026.',
     press: 'ReWork Academy menceritakan kisah mahasiswa hukum tata negara yang menemukan kerentanan di Grok.',
     pressLink: 'Baca liputannya',
+    speaking: {
+      title: 'Pemateri',
+      text: 'Pemateri pelatihan pemanfaatan AI untuk penulisan karya ilmiah bagi mahasiswa Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang. Dua sesi, pada 17 dan 19 November 2026, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
+      talk: 'Materi: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur”.',
+      alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
+      caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+    },
   },
   contact: {
     title: 'Sedang merekrut, atau punya alur kerja yang ingin diotomasi?',
-    text: 'Saya terbuka untuk posisi full-time di bidang AI dan otomasi, remote atau di Indonesia, juga untuk proyek lepas. Email adalah cara tercepat menghubungi saya.',
+    text: 'Saya terbuka untuk posisi di bidang kepatuhan (compliance), pelindungan data, riset keamanan, serta AI dan otomasi, remote atau di Indonesia, juga untuk proyek lepas. Email adalah cara tercepat menghubungi saya.',
     copy: 'Salin email',
     copied: 'Tersalin',
     elsewhere: 'Di tempat lain',

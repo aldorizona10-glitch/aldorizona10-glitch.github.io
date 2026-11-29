@@ -1,6 +1,6 @@
 # aldorizona10-glitch.github.io
 
-Portfolio of **Aldo Rizona**, AI and automation engineer in Padang, Indonesia.
+Portfolio of **Aldo Rizona**, law graduate (S.H.) and security researcher in Padang, Indonesia, who also builds AI tools.
 
 **Live:** https://aldorizona10-glitch.github.io/ (English) and https://aldorizona10-glitch.github.io/id/ (Bahasa Indonesia)
 

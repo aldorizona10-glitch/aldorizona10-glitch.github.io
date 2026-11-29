@@ -21,6 +21,21 @@ const a = c.about;
       <p class="about__press">
         {a.press} <a href={press.url}>{a.pressLink}</a>
       </p>
+
+      <figure class="talk">
+        <h3 class="talk__title">{a.speaking.title}</h3>
+        <div class="talk__grid">
+          <picture class="talk__photo">
+            <source srcset="/shots/talk-febi-2026.webp" type="image/webp" />
+            <img src="/shots/talk-febi-2026.jpg" alt={a.speaking.alt} width="550" height="625" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption class="talk__body">
+            <p>{a.speaking.text}</p>
+            <p class="talk__talk">{a.speaking.talk}</p>
+            <p class="talk__where">{a.speaking.caption}</p>
+          </figcaption>
+        </div>
+      </figure>
     </div>
 
     <div class="about__steps">
