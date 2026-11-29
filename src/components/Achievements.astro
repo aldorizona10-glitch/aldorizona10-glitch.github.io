@@ -1,0 +1,61 @@
+---
+import { t } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const a = t(lang).achievements;
+---
+
+<section class="sec ach" id="achievements" aria-labelledby="achievements-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="sec__title" id="achievements-title" data-stretch>{a.title}</h2>
+      <p class="sec__intro">{a.intro}</p>
+    </header>
+
+    <div class="ach__grid">
+      {
+        a.highlights.map((h) => (
+          <article class="ach__card">
+            <a class="ach__img" href={`${h.img}.jpg`} aria-label={h.alt}>
+              <picture>
+                <source srcset={`${h.img}.webp`} type="image/webp" />
+                <img src={`${h.img}.jpg`} alt={h.alt} width={h.w} height={h.h} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <h3 class="ach__title">{h.title}</h3>
+            <p class="ach__text">{h.text}</p>
+            {h.link && (
+              <p class="ach__link">
+                <a href={h.link.href}>{h.link.label}</a>
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <h3 class="press__title">{a.mediaTitle}</h3>
+    <ul class="press">
+      {
+        a.media.map((m) => (
+          <li class="press__item">
+            <picture class="press__img">
+              <source srcset={`${m.img}.webp`} type="image/webp" />
+              <img src={`${m.img}.jpg`} alt="" width="640" height="440" loading="lazy" decoding="async" />
+            </picture>
+            <p class="press__meta">
+              {m.outlet} · {m.date}
+            </p>
+            <p class="press__headline">
+              {m.href ? <a href={m.href}>{m.headline}</a> : m.headline}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

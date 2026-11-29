@@ -23,9 +23,11 @@ export const profile = {
     'https://github.com/WordPress/presence-api/pulls?q=is%3Apr+author%3Aaldorizona10-glitch+is%3Amerged',
   reworkFeature: 'https://www.instagram.com/p/DbBAZLeGGv6/',
   siteUrl: 'https://aldorizona10-glitch.github.io',
+  cv: 'https://drive.google.com/file/d/18OcZ9qlJ_7PYJznBEC2fzO6fC8ra4q0e/view',
+  ranjapi: 'https://ranjapi.com',
 };
 
-export type ProjectId = 'handoff' | 'rapikan' | 'injectlab' | 'ledgerline' | 'securetask' | 'quickops';
+export type ProjectId = 'ranjapi' | 'handoff' | 'rapikan' | 'injectlab' | 'ledgerline' | 'securetask' | 'quickops';
 
 export type Preview =
   | { kind: 'image'; src: string; w: number; h: number }
@@ -35,16 +37,23 @@ export const projects: {
   id: ProjectId;
   name: string;
   stack: string;
-  repo: string;
+  repo?: string;
   demo?: string;
   preview: Preview;
 }[] = [
+  {
+    id: 'ranjapi',
+    name: 'RANJAPI',
+    stack: 'Next.js, PostgreSQL, SHA-256',
+    demo: 'https://ranjapi.com',
+    preview: { kind: 'image', src: '/img/proj-ranjapi.webp', w: 1000, h: 625 },
+  },
   {
     id: 'handoff',
     name: 'handoff',
     stack: 'Python, Playwright, Claude API',
     repo: 'https://github.com/aldorizona10-glitch/handoff',
-    preview: { kind: 'facts' },
+    preview: { kind: 'image', src: '/img/proj-handoff.webp', w: 1000, h: 625 },
   },
   {
     id: 'rapikan',
@@ -52,7 +61,7 @@ export const projects: {
     stack: 'JavaScript, Claude API',
     repo: 'https://github.com/aldorizona10-glitch/rapikan',
     demo: 'https://aldorizona10-glitch.github.io/rapikan/',
-    preview: { kind: 'facts' },
+    preview: { kind: 'image', src: '/img/proj-rapikan.webp', w: 1000, h: 625 },
   },
   {
     id: 'injectlab',
@@ -60,7 +69,7 @@ export const projects: {
     stack: 'JavaScript, LLM security',
     repo: 'https://github.com/aldorizona10-glitch/injectlab',
     demo: 'https://aldorizona10-glitch.github.io/injectlab/',
-    preview: { kind: 'image', src: '/shots/injectlab.webp', w: 800, h: 500 },
+    preview: { kind: 'image', src: '/img/proj-injectlab.webp', w: 1000, h: 625 },
   },
   {
     id: 'ledgerline',
@@ -68,21 +77,21 @@ export const projects: {
     stack: 'Vanilla JS, offline-first',
     repo: 'https://github.com/aldorizona10-glitch/ledgerline-invoice',
     demo: 'https://aldorizona10-glitch.github.io/ledgerline-invoice/',
-    preview: { kind: 'image', src: '/shots/ledgerline.webp', w: 800, h: 500 },
+    preview: { kind: 'image', src: '/img/proj-ledgerline.webp', w: 1000, h: 625 },
   },
   {
     id: 'securetask',
     name: 'SecureTask API',
     stack: 'Python, FastAPI, pytest',
     repo: 'https://github.com/aldorizona10-glitch/secure-task-api',
-    preview: { kind: 'facts' },
+    preview: { kind: 'image', src: '/img/proj-securetask.webp', w: 1000, h: 625 },
   },
   {
     id: 'quickops',
     name: 'QuickOps AI',
     stack: 'Python, Gmail API',
     repo: 'https://github.com/aldorizona10-glitch/quickops-ai',
-    preview: { kind: 'facts' },
+    preview: { kind: 'image', src: '/img/proj-quickops.webp', w: 1000, h: 625 },
   },
 ];
 

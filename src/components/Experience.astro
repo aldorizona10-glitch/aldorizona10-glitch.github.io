@@ -1,0 +1,51 @@
+---
+import { t } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = t(lang).experience;
+---
+
+<section class="sec exp" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="sec__title" id="experience-title" data-stretch>{x.title}</h2>
+      <p class="sec__intro">{x.intro}</p>
+    </header>
+
+    <ol class="timeline">
+      {
+        x.items.map((it) => (
+          <li class="job">
+            <div class="job__text">
+              <p class="job__when">{it.when}</p>
+              <h3 class="job__role">{it.role}</h3>
+              <p class="job__org">{it.org}</p>
+              <ul class="job__bullets">
+                {it.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              {it.links && (
+                <p class="job__links">
+                  {it.links.map((l) => (
+                    <a href={l.href}>{l.label}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+            <a class="job__photo" href={`${it.img}.jpg`} aria-label={it.alt}>
+              <picture>
+                <source srcset={`${it.img}.webp`} type="image/webp" />
+                <img src={`${it.img}.jpg`} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

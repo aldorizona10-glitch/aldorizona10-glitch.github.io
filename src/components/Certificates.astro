@@ -1,0 +1,46 @@
+---
+import { t } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).certificates;
+---
+
+<section class="sec certs" id="certificates" aria-labelledby="certificates-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="sec__title" id="certificates-title" data-stretch>{c.title}</h2>
+      <p class="sec__intro">{c.intro}</p>
+    </header>
+
+    <ul class="cert__grid">
+      {
+        c.items.map((it) => (
+          <li class="cert">
+            <a class="cert__img" href={`${it.img}.jpg`} aria-label={`${it.title}. ${c.open}`}>
+              <picture>
+                <source srcset={`${it.img}.webp`} type="image/webp" />
+                <img src={`${it.img}.jpg`} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <h3 class="cert__title">{it.title}</h3>
+            <p class="cert__meta">
+              {it.issuer}
+              <br />
+              {it.date}
+              {it.number && (
+                <>
+                  <br />
+                  <span class="cert__no">No. {it.number}</span>
+                </>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

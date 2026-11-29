@@ -22,34 +22,6 @@ const a = c.about;
         {a.press} <a href={press.url}>{a.pressLink}</a>
       </p>
 
-      {
-        a.moments.map((m) => (
-          <figure class="talk">
-            <h3 class="talk__title">{m.title}</h3>
-            <div class="talk__grid">
-              <picture class="talk__photo">
-                <source srcset={`/shots/${m.img}.webp`} type="image/webp" />
-                <img src={`/shots/${m.img}.jpg`} alt={m.alt} width={m.w} height={m.h} loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="talk__body">
-                <p>{m.text}</p>
-                <p class="talk__talk">{m.detail}</p>
-                {m.links && (
-                  <p class="talk__links">
-                    {m.links.map((l, i) => (
-                      <>
-                        {i > 0 && ' · '}
-                        <a href={l.href}>{l.label}</a>
-                      </>
-                    ))}
-                  </p>
-                )}
-                <p class="talk__where">{m.caption}</p>
-              </figcaption>
-            </div>
-          </figure>
-        ))
-      }
     </div>
 
     <div class="about__steps">

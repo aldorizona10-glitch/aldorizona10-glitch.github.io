@@ -35,7 +35,7 @@ type Dict = {
     caption: string;
     captionLink: string;
   };
-  proof: { text: string; link: string; href: 'hackerone' | 'wpMergedSearch' | 'wordpress' }[];
+  proof: { text: string; link: string; href: 'hackerone' | 'wpMergedSearch' | 'wordpress' | 'ranjapi' }[];
   work: {
     title: string;
     intro: string;
@@ -72,17 +72,42 @@ type Dict = {
     education: string;
     press: string;
     pressLink: string;
-    moments: {
-      title: string;
-      text: string;
-      detail: string;
+  };
+  profile: {
+    role: string;
+    facts: { label: string; value: string }[];
+    ctaCv: string;
+    ctaLinkedin: string;
+    photoAlt: string;
+  };
+  experience: {
+    title: string;
+    intro: string;
+    items: {
+      role: string;
+      org: string;
+      when: string;
+      bullets: string[];
       img: string;
       w: number;
       h: number;
       alt: string;
-      caption: string;
       links?: { label: string; href: string }[];
     }[];
+  };
+  achievements: {
+    title: string;
+    intro: string;
+    highlights: { title: string; text: string; img: string; w: number; h: number; alt: string; link?: { label: string; href: string } }[];
+    mediaTitle: string;
+    media: { outlet: string; date: string; headline: string; img: string; href?: string }[];
+    read: string;
+  };
+  certificates: {
+    title: string;
+    intro: string;
+    open: string;
+    items: { title: string; issuer: string; date: string; number?: string; img: string; w: number; h: number; alt: string }[];
   };
   contact: {
     title: string;
@@ -113,13 +138,21 @@ const en: Dict = {
     home: 'Aldo Rizona, back to top',
     details: 'Show details',
   },
-  nav: { work: 'Work', 'open-source': 'Open source', security: 'Security', about: 'About' },
+  nav: {
+    about: 'Profile',
+    experience: 'Experience',
+    work: 'Projects',
+    security: 'Security',
+    'open-source': 'Open source',
+    achievements: 'Achievements',
+    certificates: 'Certificates',
+  },
   emailMe: 'Email me',
   hero: {
-    lines: ['AI that shows', 'its work, and asks', 'before it acts.'],
+    lines: ['Aldo', 'Rizona'],
     intro:
-      'I’m Aldo Rizona, a Constitutional Law graduate (S.H., 2026) in Padang, Indonesia. I look for security flaws and build AI tools. I write the spec and the checks, AI coding agents do much of the building, and I own the review, the tests and what ships.',
-    ctaWork: 'See the work',
+      'Constitutional Law graduate who reads regulations closely and maps compliance risk, in documents and in digital systems. Hands-on experience at a religious court and a law office, active in bug bounty programs, and uses AI to automate work.',
+    ctaWork: 'See experience',
     ctaEmail: 'Email me',
   },
   replay: {
@@ -145,17 +178,24 @@ const en: Dict = {
     captionLink: 'Try the live tool',
   },
   proof: [
+    { text: 'National finalist at OASE III PTKIN 2026 with Team RANJAPI.', link: 'ranjapi.com', href: 'ranjapi' },
     { text: '$2,500 bounty from X/xAI for a High-severity access-control report.', link: 'HackerOne profile', href: 'hackerone' },
     { text: '7 pull requests merged into WordPress Presence API.', link: 'See them on GitHub', href: 'wpMergedSearch' },
     { text: 'Listed as a contributor to the Presence API plugin on WordPress.org.', link: 'WordPress.org profile', href: 'wordpress' },
   ],
   work: {
-    title: 'Work you can open',
-    intro: 'Every project has public source. Three of them run live in your browser right now.',
+    title: 'Projects',
+    intro: 'Things I built that you can open. Most have public source code, and several run live in your browser.',
     demo: 'Live demo',
     source: 'Source code',
     all: 'All repositories on GitHub',
     items: {
+      ranjapi: {
+        kind: 'Halal traceability platform',
+        summary: 'Built for Team RANJAPI at OASE III PTKIN 2026. Each batch carries a QR code that opens its ingredients and production record.',
+        detail:
+          'Batch QR verification, forward and backward tracing of ingredients, recall simulation, and a SHA-256 hash chain that applies a basic blockchain principle to show when a record has been changed. Live at ranjapi.com.',
+      },
       handoff: {
         kind: 'Open-source AI browser agent',
         summary: 'You log in yourself, a Claude agent drives the browser, and anything sensitive waits for your approval.',
@@ -261,31 +301,150 @@ const en: Dict = {
     education: 'Sarjana Hukum (S.H.), Constitutional Law, UIN Imam Bonjol Padang. Graduated 2026.',
     press: 'ReWork Academy told the story of a constitutional-law student who found a Grok vulnerability.',
     pressLink: 'Read the feature',
-    moments: [
+  },
+  profile: {
+    role: 'Law graduate · Compliance and Data Protection · Cybersecurity · AI & Automation',
+    facts: [
+      { label: 'Based in', value: 'Padang, West Sumatra, Indonesia' },
+      { label: 'Education', value: 'S.H., Constitutional Law, UIN Imam Bonjol Padang, 2026' },
+      { label: 'GPA', value: '3.40 / 4.00' },
+      { label: 'Focus', value: 'Compliance, data protection, security research, AI and automation' },
+    ],
+    ctaCv: 'View CV',
+    ctaLinkedin: 'LinkedIn',
+    photoAlt: 'Formal portrait of Aldo Rizona.',
+  },
+  experience: {
+    title: 'Experience',
+    intro: 'From a courtroom and a law office to security research and technology. Newest first.',
+    items: [
       {
-        title: 'Competition',
-        text: 'National finalist at OASE III PTKIN 2026, the Ministry of Religious Affairs olympiad for Islamic state universities, in the Halal Product Technology and Food Security track. One of eight finalist teams, after placing third in the national preliminary round. 54 universities took part.',
-        detail: 'Team RANJAPI, UIN Imam Bonjol Padang. I was responsible for the technology: ranjapi.com, a halal traceability site with batch QR checks and a SHA-256 hash chain that shows when a record has been changed.',
-        img: 'oase-final-2026',
+        role: 'Speaker, AI for Academic Writing Training',
+        org: 'Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang',
+        when: '17 and 19 November 2026',
+        bullets: [
+          'Delivered “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly) in two sessions, with more than 100 and about 80 participants.',
+        ],
+        img: '/shots/talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa.',
+      },
+      {
+        role: 'Technology Lead',
+        org: 'RANJAPI Research Team, UIN Imam Bonjol Padang',
+        when: 'October to November 2026',
+        bullets: [
+          'Built ranjapi.com, a halal traceability platform with batch QR verification, ingredient tracing, recall simulation, and a SHA-256 hash chain that applies a basic blockchain principle to show when a record has been changed.',
+          'National finalist with the team at OASE III PTKIN 2026, UIN Sunan Kalijaga Yogyakarta.',
+        ],
+        img: '/shots/oase-final-2026',
         w: 540,
         h: 480,
         alt: 'Team RANJAPI presenting to the judges at the OASE III PTKIN 2026 final.',
-        caption: 'Final presentation, UIN Sunan Kalijaga Yogyakarta, November 2026.',
-        links: [
-          { label: 'ranjapi.com', href: 'https://ranjapi.com' },
-          { label: 'Tribun Padang coverage', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
-        ],
+        links: [{ label: 'ranjapi.com', href: 'https://ranjapi.com' }],
       },
       {
-        title: 'Speaking',
-        text: 'Speaker at an AI training on academic writing for students of the Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang. Two sessions, on 17 and 19 November 2026, with more than 100 and about 80 participants.',
-        detail: 'Talk: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly).',
-        img: 'talk-febi-2026',
-        w: 550,
-        h: 625,
-        alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
-        caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+        role: 'Application Security Researcher / Bug Bounty Hunter',
+        org: 'Independent',
+        when: 'December 2025 to present',
+        bullets: [
+          'Reported a high-severity access-control flaw (IDOR) in Grok to X/xAI through HackerOne and received a US$2,500 bounty (January 2026).',
+          'Identified a denial-of-service (CWE-400) in the ONNX Expand operator and reported it through huntr (December 2025).',
+          'Also active on Bugcrowd, using AI to map targets and plan test scenarios.',
+        ],
+        img: '/img/exp-bugbounty',
+        w: 900,
+        h: 689,
+        alt: 'HackerOne activity page showing the resolved X/xAI report and the US$2,500 bounty.',
+        links: [{ label: 'HackerOne profile', href: 'https://hackerone.com/xauud/hacktivity?type=user' }],
       },
+      {
+        role: 'Website and AI Work-Tool Builder',
+        org: 'Independent',
+        when: 'September 2025 to present',
+        bullets: [
+          'Builds digital products with AI coding agents: writing instructions and specs, testing the output, fixing errors, and deciding the final version.',
+          'Delivered six websites for small businesses (2025).',
+        ],
+        img: '/img/exp-ai-builder',
+        w: 900,
+        h: 562,
+        alt: 'Rapikan, an AI tool that turns messy business text into structured data.',
+        links: [{ label: 'GitHub', href: 'https://github.com/aldorizona10-glitch' }],
+      },
+      {
+        role: 'Court Internship and Judicial Practice',
+        org: 'Religious Court of Solok (Pengadilan Agama Solok), West Sumatra',
+        when: '20 January to 21 February 2025',
+        bullets: [
+          'Supported daily work and learned the service flow through rotations in the one-stop service desk (PTSP), the registry, and the chief judge’s chambers.',
+          'Observed mediation and counselling of parties in divorce cases.',
+          'Passed the final exam, a mock trial playing judge, clerk, counsel, witness, plaintiff and defendant.',
+          'Received a certificate signed by the court’s chief and deputy chief.',
+        ],
+        img: '/img/cert-pasolok',
+        w: 1100,
+        h: 778,
+        alt: 'Internship and judicial practice certificate from Pengadilan Agama Solok.',
+      },
+      {
+        role: 'Advocate Internship',
+        org: 'An-Najda Consultant Law Office (Nelvi Sudirianti, S.HI., M.H. & Partners), Padang',
+        when: '15 to 30 July 2024',
+        bullets: [
+          'Recorded client details and the core issues during legal consultations.',
+          'Attended hearings at the Religious Court and the Administrative Court (PTUN) to observe cases and how counsel argues them.',
+          'Passed and received a certificate from the head of the office (No. 004/KH-AC/X-2024).',
+        ],
+        img: '/img/cert-annajda',
+        w: 702,
+        h: 477,
+        alt: 'Advocate internship certificate from Kantor Hukum An-Najda Consultant.',
+      },
+    ],
+  },
+  achievements: {
+    title: 'Achievements and press',
+    intro: 'Results you can check, and the outlets that covered them.',
+    highlights: [
+      {
+        title: 'National finalist, OASE III PTKIN 2026',
+        text: 'Halal Product Technology and Food Security track, with Team RANJAPI. Third place in the national preliminary round (announced 27 October 2026), then one of eight finalist teams. 54 universities took part.',
+        img: '/img/ach-oase-penyisihan',
+        w: 900,
+        h: 762,
+        alt: 'Official OASE announcement of the preliminary round results, with UIN Imam Bonjol Padang in third place.',
+        link: { label: 'Tribun Padang coverage', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+      },
+      {
+        title: 'Credited by Make WordPress Core',
+        text: 'Listed in the props of the official post “Presence API: What’s new” (2 October 2026), after 7 pull requests were merged into the official Presence API plugin.',
+        img: '/img/ach-wp-props',
+        w: 640,
+        h: 440,
+        alt: 'The Make WordPress Core post Presence API: What’s new.',
+        link: { label: 'Read the post', href: 'https://make.wordpress.org/core/2026/10/02/presence-api-whats-new/' },
+      },
+    ],
+    mediaTitle: 'In the press',
+    media: [
+      { outlet: 'Tribun Padang', date: '7 November 2026', headline: 'UIN Imam Bonjol Padang Perkenalkan Inovasi Ranjapi di Ajang OASE 2026', img: '/img/media-tribunpadang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+      { outlet: 'KabarMinang.com', date: '6 November 2026', headline: 'Coverage of Team RANJAPI at OASE III PTKIN 2026', img: '/img/media-kabarminang' },
+      { outlet: 'Educare.co.id', date: '5 November 2026', headline: 'Limbah Jantung Pisang Disulap Jadi Randang, Inovasi Mahasiswa UIN IB Padang Tembus OASE', img: '/img/media-educare', href: 'https://educare.co.id/limbah-jantung-pisang-disulap-jadi-randang-inovasi-mahasiswa-uin-ib-padang-tembus-oase' },
+      { outlet: 'Humas UIN Imam Bonjol Padang', date: '5 November 2026', headline: 'RANJAPI, inovasi mahasiswa UIN IB Padang olah limbah jantung pisang menjadi produk halal', img: '/img/media-humas-uinib' },
+      { outlet: 'ReWork Academy (Instagram)', date: '20 July 2026', headline: 'A constitutional-law student who found a Grok vulnerability', img: '/img/media-rework', href: 'https://www.instagram.com/p/DbBAZLeGGv6/' },
+    ],
+    read: 'Read',
+  },
+  certificates: {
+    title: 'Certificates',
+    intro: 'Official documents from the issuers. Personal ID numbers are blurred.',
+    open: 'Open full size',
+    items: [
+      { title: 'Finalist, OASE III PTKIN 2026, Halal Product Technology and Food Security', issuer: 'Ministry of Religious Affairs of the Republic of Indonesia', date: '7 November 2026', number: '712/Dt.I.III/PP.01/11/2026', img: '/img/cert-oase', w: 1100, h: 777, alt: 'OASE III PTKIN 2026 finalist certificate for Aldo Rizona.' },
+      { title: 'Court Internship and Judicial Practice', issuer: 'Pengadilan Agama Solok', date: '3 March 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Internship and judicial practice certificate from Pengadilan Agama Solok.' },
+      { title: 'Advocate Internship', issuer: 'Kantor Hukum An-Najda Consultant', date: 'July 2024', number: '004/KH-AC/X-2024', img: '/img/cert-annajda', w: 702, h: 477, alt: 'Advocate internship certificate from Kantor Hukum An-Najda Consultant.' },
     ],
   },
   contact: {
@@ -314,13 +473,21 @@ const id: Dict = {
     home: 'Aldo Rizona, kembali ke atas',
     details: 'Lihat detail',
   },
-  nav: { work: 'Karya', 'open-source': 'Open source', security: 'Keamanan', about: 'Tentang' },
+  nav: {
+    about: 'Profil',
+    experience: 'Pengalaman',
+    work: 'Proyek',
+    security: 'Keamanan',
+    'open-source': 'Open source',
+    achievements: 'Prestasi',
+    certificates: 'Sertifikat',
+  },
   emailMe: 'Kirim email',
   hero: {
-    lines: ['AI yang menunjukkan', 'buktinya, dan bertanya', 'sebelum bertindak.'],
+    lines: ['Aldo', 'Rizona'],
     intro:
-      'Saya Aldo Rizona, Sarjana Hukum (S.H.) lulusan Hukum Tata Negara 2026, di Padang. Saya mencari celah keamanan dan membangun tool AI. Saya menulis spesifikasi dan cara mengujinya, agen AI mengerjakan sebagian besar kodenya, dan saya yang memegang review, pengujian, dan apa yang dirilis.',
-    ctaWork: 'Lihat karya',
+      'Lulusan Hukum Tata Negara yang terbiasa menelaah peraturan secara cermat dan memetakan risiko kepatuhan, baik pada dokumen maupun sistem digital. Berpengalaman praktik di pengadilan agama dan kantor advokat, aktif di program bug bounty, dan memanfaatkan AI untuk mengotomatisasi pekerjaan.',
+    ctaWork: 'Lihat pengalaman',
     ctaEmail: 'Kirim email',
   },
   replay: {
@@ -346,17 +513,24 @@ const id: Dict = {
     captionLink: 'Coba tool aslinya',
   },
   proof: [
+    { text: 'Finalis nasional OASE III PTKIN 2026 bersama Tim RANJAPI.', link: 'ranjapi.com', href: 'ranjapi' },
     { text: 'Bounty $2.500 dari X/xAI untuk laporan kontrol akses berseveritas High.', link: 'Profil HackerOne', href: 'hackerone' },
     { text: '7 pull request di-merge ke WordPress Presence API.', link: 'Lihat di GitHub', href: 'wpMergedSearch' },
     { text: 'Tercatat sebagai kontributor plugin Presence API di WordPress.org.', link: 'Profil WordPress.org', href: 'wordpress' },
   ],
   work: {
-    title: 'Karya yang bisa dibuka',
-    intro: 'Semua proyek punya kode sumber publik. Tiga di antaranya bisa langsung dicoba di browser Anda.',
+    title: 'Proyek',
+    intro: 'Karya yang bisa dibuka. Sebagian besar kodenya publik, dan beberapa bisa langsung dicoba di browser.',
     demo: 'Demo live',
     source: 'Kode sumber',
     all: 'Semua repositori di GitHub',
     items: {
+      ranjapi: {
+        kind: 'Platform ketertelusuran halal',
+        summary: 'Dibangun untuk Tim RANJAPI di OASE III PTKIN 2026. Setiap batch punya kode QR yang membuka bahan baku dan catatan produksinya.',
+        detail:
+          'Verifikasi QR per batch, penelusuran bahan baku maju dan mundur, simulasi recall, dan rantai hash SHA-256 yang menerapkan prinsip dasar blockchain untuk menunjukkan bila sebuah catatan diubah. Live di ranjapi.com.',
+      },
       handoff: {
         kind: 'Agen browser AI open source',
         summary: 'Anda login sendiri, agen Claude menjalankan browser, dan setiap aksi sensitif menunggu persetujuan Anda.',
@@ -462,31 +636,150 @@ const id: Dict = {
     education: 'Sarjana Hukum (S.H.), Hukum Tata Negara, UIN Imam Bonjol Padang. Lulus 2026.',
     press: 'ReWork Academy menceritakan kisah mahasiswa hukum tata negara yang menemukan kerentanan di Grok.',
     pressLink: 'Baca liputannya',
-    moments: [
+  },
+  profile: {
+    role: 'Sarjana Hukum · Kepatuhan dan Pelindungan Data · Keamanan Siber · AI & Automation',
+    facts: [
+      { label: 'Domisili', value: 'Padang, Sumatera Barat' },
+      { label: 'Pendidikan', value: 'S.H., Hukum Tata Negara, UIN Imam Bonjol Padang, 2026' },
+      { label: 'IPK', value: '3,40 / 4,00' },
+      { label: 'Fokus', value: 'Kepatuhan, pelindungan data, riset keamanan, AI dan otomasi' },
+    ],
+    ctaCv: 'Lihat CV',
+    ctaLinkedin: 'LinkedIn',
+    photoAlt: 'Foto formal Aldo Rizona.',
+  },
+  experience: {
+    title: 'Pengalaman',
+    intro: 'Dari ruang sidang dan kantor advokat sampai riset keamanan dan teknologi. Diurutkan dari yang terbaru.',
+    items: [
       {
-        title: 'Kompetisi',
-        text: 'Finalis nasional OASE III PTKIN 2026, olimpiade Kementerian Agama untuk perguruan tinggi keagamaan Islam negeri, bidang Teknologi Produk Halal dan Ketahanan Pangan Halal. Satu dari delapan tim finalis, setelah meraih peringkat 3 seleksi penyisihan nasional. Ajang ini diikuti 54 PTKIN.',
-        detail: 'Tim RANJAPI, UIN Imam Bonjol Padang. Saya penanggung jawab bidang teknologi: ranjapi.com, situs ketertelusuran halal dengan verifikasi QR per batch dan rantai hash SHA-256 yang menunjukkan bila sebuah catatan diubah.',
-        img: 'oase-final-2026',
+        role: 'Pemateri Pelatihan Pemanfaatan AI untuk Penulisan Karya Ilmiah',
+        org: 'Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang',
+        when: '17 dan 19 November 2026',
+        bullets: [
+          'Membawakan materi “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” dalam dua sesi, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
+        ],
+        img: '/shots/talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa.',
+      },
+      {
+        role: 'Penanggung Jawab Bidang Teknologi',
+        org: 'Tim Riset RANJAPI, UIN Imam Bonjol Padang',
+        when: 'Oktober sampai November 2026',
+        bullets: [
+          'Membangun ranjapi.com, platform ketertelusuran halal dengan verifikasi QR per batch, penelusuran bahan baku, simulasi recall, dan rantai hash SHA-256 yang menerapkan prinsip dasar blockchain untuk mendeteksi perubahan catatan.',
+          'Bersama tim menjadi finalis nasional OASE III PTKIN 2026 di UIN Sunan Kalijaga Yogyakarta.',
+        ],
+        img: '/shots/oase-final-2026',
         w: 540,
         h: 480,
         alt: 'Tim RANJAPI presentasi di depan dewan juri pada final OASE III PTKIN 2026.',
-        caption: 'Presentasi final, UIN Sunan Kalijaga Yogyakarta, November 2026.',
-        links: [
-          { label: 'ranjapi.com', href: 'https://ranjapi.com' },
-          { label: 'Liputan Tribun Padang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
-        ],
+        links: [{ label: 'ranjapi.com', href: 'https://ranjapi.com' }],
       },
       {
-        title: 'Pemateri',
-        text: 'Pemateri pelatihan pemanfaatan AI untuk penulisan karya ilmiah bagi mahasiswa Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang. Dua sesi, pada 17 dan 19 November 2026, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
-        detail: 'Materi: “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur”.',
-        img: 'talk-febi-2026',
-        w: 550,
-        h: 625,
-        alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa, UIN Imam Bonjol Padang.',
-        caption: 'UIN Imam Bonjol Padang, 17 November 2026.',
+        role: 'Peneliti Keamanan Aplikasi / Bug Bounty Hunter',
+        org: 'Mandiri',
+        when: 'Desember 2025 sampai sekarang',
+        bullets: [
+          'Melaporkan kerentanan kontrol akses (IDOR) tingkat tinggi pada Grok kepada X/xAI melalui HackerOne dan menerima bounty US$2.500 (Januari 2026).',
+          'Mengidentifikasi denial-of-service (CWE-400) pada operator Expand di ONNX dan menyampaikan laporannya melalui huntr (Desember 2025).',
+          'Turut berpartisipasi di Bugcrowd, dengan AI sebagai alat bantu pemetaan target dan penyusunan skenario pengujian.',
+        ],
+        img: '/img/exp-bugbounty',
+        w: 900,
+        h: 689,
+        alt: 'Halaman aktivitas HackerOne yang menampilkan laporan X/xAI yang selesai dan bounty US$2.500.',
+        links: [{ label: 'Profil HackerOne', href: 'https://hackerone.com/xauud/hacktivity?type=user' }],
       },
+      {
+        role: 'Pembuat Website dan Alat Kerja Berbasis AI',
+        org: 'Mandiri',
+        when: 'September 2025 sampai sekarang',
+        bullets: [
+          'Membangun produk digital berbantuan agen AI melalui penyusunan instruksi dan spesifikasi, pengujian keluaran, perbaikan kesalahan, serta penentuan versi akhir.',
+          'Menyelesaikan enam situs web untuk pelaku UMKM (2025).',
+        ],
+        img: '/img/exp-ai-builder',
+        w: 900,
+        h: 562,
+        alt: 'Rapikan, alat AI yang mengubah teks bisnis berantakan menjadi data terstruktur.',
+        links: [{ label: 'GitHub', href: 'https://github.com/aldorizona10-glitch' }],
+      },
+      {
+        role: 'Magang dan Praktik Peradilan',
+        org: 'Pengadilan Agama Solok, Sumatera Barat',
+        when: '20 Januari sampai 21 Februari 2025',
+        bullets: [
+          'Membantu tugas harian dan mempelajari alur pelayanan melalui rotasi di bagian PTSP (Pelayanan Terpadu Satu Pintu), kepaniteraan, dan ruang hakim ketua.',
+          'Mengamati proses penasihatan kepada para pihak dalam perkara perceraian.',
+          'Menempuh ujian akhir berupa praktik sidang dengan memerankan hakim, panitera, kuasa hukum, saksi, penggugat, dan tergugat.',
+          'Memperoleh sertifikat yang ditandatangani Ketua dan Wakil Ketua pengadilan.',
+        ],
+        img: '/img/cert-pasolok',
+        w: 1100,
+        h: 778,
+        alt: 'Sertifikat magang dan praktek peradilan dari Pengadilan Agama Solok.',
+      },
+      {
+        role: 'Magang Advokat',
+        org: 'Kantor Hukum An-Najda Consultant (Nelvi Sudirianti, S.HI., M.H. & Rekan), Kota Padang',
+        when: '15 sampai 30 Juli 2024',
+        bullets: [
+          'Mencatat data dan pokok permasalahan klien selama sesi konsultasi hukum.',
+          'Menghadiri persidangan di Pengadilan Agama dan Pengadilan Tata Usaha Negara (PTUN) untuk mengamati jalannya perkara dan cara kuasa hukum beracara.',
+          'Dinyatakan lulus dan menerima sertifikat dari pimpinan kantor (Nomor 004/KH-AC/X-2024).',
+        ],
+        img: '/img/cert-annajda',
+        w: 702,
+        h: 477,
+        alt: 'Sertifikat magang advokat dari Kantor Hukum An-Najda Consultant.',
+      },
+    ],
+  },
+  achievements: {
+    title: 'Prestasi dan liputan',
+    intro: 'Capaian yang bisa dicek, dan media yang memberitakannya.',
+    highlights: [
+      {
+        title: 'Finalis Nasional OASE III PTKIN 2026',
+        text: 'Bidang Teknologi Produk Halal dan Ketahanan Pangan Halal, bersama Tim RANJAPI. Peringkat 3 seleksi penyisihan nasional (diumumkan 27 Oktober 2026), lalu satu dari delapan tim finalis. Ajang ini diikuti 54 PTKIN.',
+        img: '/img/ach-oase-penyisihan',
+        w: 900,
+        h: 762,
+        alt: 'Pengumuman resmi OASE hasil seleksi penyisihan, dengan UIN Imam Bonjol Padang di peringkat 3.',
+        link: { label: 'Liputan Tribun Padang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+      },
+      {
+        title: 'Disebut dalam publikasi resmi Make WordPress Core',
+        text: 'Tercantum dalam daftar ucapan terima kasih artikel “Presence API: What’s new” (2 Oktober 2026), setelah 7 pull request diterima di plugin resmi Presence API.',
+        img: '/img/ach-wp-props',
+        w: 640,
+        h: 440,
+        alt: 'Artikel Make WordPress Core berjudul Presence API: What’s new.',
+        link: { label: 'Baca artikelnya', href: 'https://make.wordpress.org/core/2026/10/02/presence-api-whats-new/' },
+      },
+    ],
+    mediaTitle: 'Liputan media',
+    media: [
+      { outlet: 'Tribun Padang', date: '7 November 2026', headline: 'UIN Imam Bonjol Padang Perkenalkan Inovasi Ranjapi di Ajang OASE 2026', img: '/img/media-tribunpadang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
+      { outlet: 'KabarMinang.com', date: '6 November 2026', headline: 'Liputan Tim RANJAPI di OASE III PTKIN 2026', img: '/img/media-kabarminang' },
+      { outlet: 'Educare.co.id', date: '5 November 2026', headline: 'Limbah Jantung Pisang Disulap Jadi Randang, Inovasi Mahasiswa UIN IB Padang Tembus OASE', img: '/img/media-educare', href: 'https://educare.co.id/limbah-jantung-pisang-disulap-jadi-randang-inovasi-mahasiswa-uin-ib-padang-tembus-oase' },
+      { outlet: 'Humas UIN Imam Bonjol Padang', date: '5 November 2026', headline: 'RANJAPI, inovasi mahasiswa UIN IB Padang olah limbah jantung pisang menjadi produk halal', img: '/img/media-humas-uinib' },
+      { outlet: 'ReWork Academy (Instagram)', date: '20 Juli 2026', headline: 'Kisah mahasiswa hukum tata negara yang menemukan kerentanan di Grok', img: '/img/media-rework', href: 'https://www.instagram.com/p/DbBAZLeGGv6/' },
+    ],
+    read: 'Baca',
+  },
+  certificates: {
+    title: 'Sertifikat',
+    intro: 'Dokumen resmi dari penyelenggara. Nomor induk pribadi pada sertifikat disamarkan.',
+    open: 'Lihat ukuran penuh',
+    items: [
+      { title: 'Finalis OASE III PTKIN 2026, Teknologi Produk Halal dan Ketahanan Pangan Halal', issuer: 'Kementerian Agama Republik Indonesia', date: '7 November 2026', number: '712/Dt.I.III/PP.01/11/2026', img: '/img/cert-oase', w: 1100, h: 777, alt: 'Sertifikat finalis OASE III PTKIN 2026 atas nama Aldo Rizona.' },
+      { title: 'Magang dan Praktek Peradilan', issuer: 'Pengadilan Agama Solok', date: '3 Maret 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Sertifikat magang dan praktek peradilan dari Pengadilan Agama Solok.' },
+      { title: 'Magang Advokat', issuer: 'Kantor Hukum An-Najda Consultant', date: 'Juli 2024', number: '004/KH-AC/X-2024', img: '/img/cert-annajda', w: 702, h: 477, alt: 'Sertifikat magang advokat dari Kantor Hukum An-Najda Consultant.' },
     ],
   },
   contact: {

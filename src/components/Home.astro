@@ -1,9 +1,12 @@
 ---
 import Hero from './Hero.astro';
-import Work from './Work.astro';
-import OpenSource from './OpenSource.astro';
-import Security from './Security.astro';
 import About from './About.astro';
+import Experience from './Experience.astro';
+import Work from './Work.astro';
+import Security from './Security.astro';
+import OpenSource from './OpenSource.astro';
+import Achievements from './Achievements.astro';
+import Certificates from './Certificates.astro';
 import Contact from './Contact.astro';
 import type { Lang } from '../i18n/config';
 
@@ -14,8 +17,11 @@ const { lang } = Astro.props;
 ---
 
 <Hero lang={lang} />
-<Work lang={lang} />
-<OpenSource lang={lang} />
-<Security lang={lang} />
 <About lang={lang} />
+<Experience lang={lang} />
+<Work lang={lang} />
+<Security lang={lang} />
+<OpenSource lang={lang} />
+<Achievements lang={lang} />
+<Certificates lang={lang} />
 <Contact lang={lang} />
