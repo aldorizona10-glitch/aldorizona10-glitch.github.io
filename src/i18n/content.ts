@@ -146,7 +146,7 @@ const en: Dict = {
     title: 'Aldo Rizona, law graduate and security researcher',
     description:
       'Law graduate (S.H.) in Padang, Indonesia, working on security research and AI tools. A $2,500 bounty from X/xAI, 7 pull requests merged into WordPress, and AI tools that quote their sources.',
-    ogAlt: 'Aldo Rizona. AI that shows its work, and asks before it acts.',
+    ogAlt: 'Aldo Rizona, law graduate who researches application security and builds work tools with AI, with his portrait.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -169,7 +169,7 @@ const en: Dict = {
   hero: {
     lines: ['Aldo', 'Rizona'],
     intro:
-      'Constitutional Law graduate who reads regulations closely and maps compliance risk, in documents and in digital systems. Hands-on experience at a religious court and a law office, active in bug bounty programs, and uses AI to automate work.',
+      'Trained in Constitutional Law, I read regulations closely and map compliance risk, in documents and in digital systems. I have hands-on experience at a religious court and a law office, take part in bug bounty programs, and use AI to automate work.',
     ctaWork: 'See experience',
     ctaEmail: 'Email me',
     status: 'Open to work',
@@ -559,7 +559,7 @@ const id: Dict = {
     title: 'Aldo Rizona, Sarjana Hukum dan peneliti keamanan',
     description:
       'Sarjana Hukum (S.H.) di Padang yang menekuni riset keamanan dan tool AI. Bounty $2.500 dari X/xAI, 7 pull request yang di-merge ke WordPress, dan tool AI yang mengutip sumbernya.',
-    ogAlt: 'Aldo Rizona. AI yang menunjukkan buktinya, dan bertanya sebelum bertindak.',
+    ogAlt: 'Aldo Rizona, sarjana hukum yang meneliti keamanan aplikasi dan membangun alat kerja dengan AI, beserta fotonya.',
   },
   a11y: {
     skip: 'Lompat ke konten',
@@ -582,7 +582,7 @@ const id: Dict = {
   hero: {
     lines: ['Aldo', 'Rizona'],
     intro:
-      'Lulusan Hukum Tata Negara yang terbiasa menelaah peraturan secara cermat dan memetakan risiko kepatuhan, baik pada dokumen maupun sistem digital. Berpengalaman praktik di pengadilan agama dan kantor advokat, aktif di program <i lang="en">bug bounty</i>, dan memanfaatkan AI untuk mengotomatisasi pekerjaan.',
+      'Berlatar belakang Hukum Tata Negara, saya terbiasa menelaah peraturan secara cermat dan memetakan risiko kepatuhan, baik pada dokumen maupun sistem digital. Saya berpengalaman praktik di pengadilan agama dan kantor advokat, aktif dalam program <i lang="en">bug bounty</i>, serta memanfaatkan AI untuk mengotomatiskan pekerjaan.',
     ctaWork: 'Lihat pengalaman',
     ctaEmail: 'Kirim email',
     status: 'Terbuka untuk peluang kerja',
