@@ -2218,3 +2218,42 @@ a {
     max-width: 240px;
   }
 }
+
+/* ---------- version 2 motion: one opening, then motion only where the reader acts ---------- */
+
+.js .hero__portrait::before {
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.js.is-ready .hero__portrait::before {
+  transform: none;
+  transition: transform 0.9s 0.05s var(--ease-out);
+}
+@keyframes file-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.files.is-tabbed .files__sheet:not([hidden]) > * {
+  animation: file-in 0.45s var(--ease-out) both;
+}
+.files.is-tabbed .files__sheet:not([hidden]) > .files__img {
+  animation-delay: 0.06s;
+}
+.js .jrow {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.js .jrow.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.js .jrow.is-in .jrow__num {
+  animation: file-in 0.6s 0.1s var(--ease-out) both;
+}

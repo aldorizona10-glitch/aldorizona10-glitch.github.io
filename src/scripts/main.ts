@@ -406,3 +406,23 @@ document.querySelectorAll<HTMLElement>('[data-files]').forEach((box) => {
   });
   select(0);
 });
+
+/* ---------- experience rows arrive as they scroll in ---------- */
+
+const rows = [...document.querySelectorAll<HTMLElement>('.jrow')];
+if (rows.length) {
+  if (reduce || !('IntersectionObserver' in window)) rows.forEach((r) => r.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' }
+    );
+    rows.forEach((r) => io.observe(r));
+  }
+}

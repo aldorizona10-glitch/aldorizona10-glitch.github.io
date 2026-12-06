@@ -45,7 +45,7 @@ const proofHref = (k: 'hackerone' | 'wpMergedSearch' | 'wordpress' | 'ranjapi') 
         <p class="hero__role">{pr.role}</p>
         <p class="hero__intro" set:html={c.hero.intro} />
         <div class="hero__cta">
-          <a class="btn btn--ink" href={profile.cv} data-magnetic><span>{pr.ctaCv}</span></a>
+          <a class="btn btn--ink" href="#experience" data-magnetic><span>{c.hero.ctaWork}</span></a>
           <a class="btn btn--line" href={`mailto:${profile.email}`} data-magnetic><span>{c.hero.ctaEmail}</span></a>
           <a class="btn btn--line" href={profile.linkedin} data-magnetic><span>{pr.ctaLinkedin}</span></a>
         </div>
