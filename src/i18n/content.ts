@@ -324,6 +324,7 @@ const en: Dict = {
         when: '17 and 19 November 2026',
         bullets: [
           'Delivered “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” (AI as a student’s assistant: writing articles and theses smartly and honestly) in two sessions, with more than 100 and about 80 participants.',
+          'The 19 November session was the Scientific Article Writing Training for Islamic Accounting Students, held by the Islamic Accounting Study Program; certificate No. B.808/Un.13/FEBI/PP.00.9/12/2026.',
         ],
         img: '/shots/talk-febi-2026',
         w: 550,
@@ -442,6 +443,7 @@ const en: Dict = {
     intro: 'Official documents from the issuers. Personal ID numbers are blurred.',
     open: 'Open full size',
     items: [
+      { title: 'Speaker, Scientific Article Writing Training for Islamic Accounting Students (Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah)', issuer: 'Islamic Accounting Study Program, Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang', date: '19 November 2026', number: 'B.808/Un.13/FEBI/PP.00.9/12/2026', img: '/img/cert-pemateri-aks', w: 1100, h: 778, alt: 'Certificate of appreciation naming Aldo Rizona as speaker at the scientific article writing training for Islamic Accounting students.' },
       { title: 'Finalist, OASE III PTKIN 2026, Halal Product Technology and Food Security', issuer: 'Ministry of Religious Affairs of the Republic of Indonesia', date: '7 November 2026', number: '712/Dt.I.III/PP.01/11/2026', img: '/img/cert-oase', w: 1100, h: 777, alt: 'OASE III PTKIN 2026 finalist certificate for Aldo Rizona.' },
       { title: 'Court Internship and Judicial Practice', issuer: 'Pengadilan Agama Solok', date: '3 March 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Internship and judicial practice certificate from Pengadilan Agama Solok.' },
       { title: 'Advocate Internship', issuer: 'Kantor Hukum An-Najda Consultant', date: 'July 2024', number: '004/KH-AC/X-2024', img: '/img/cert-annajda', w: 702, h: 477, alt: 'Advocate internship certificate from Kantor Hukum An-Najda Consultant.' },
@@ -659,6 +661,7 @@ const id: Dict = {
         when: '17 dan 19 November 2026',
         bullets: [
           'Membawakan materi “AI sebagai Asisten Mahasiswa: Menulis Artikel dan Skripsi dengan Cerdas dan Jujur” dalam dua sesi, masing-masing diikuti lebih dari 100 dan sekitar 80 peserta.',
+          'Sesi 19 November 2026 merupakan Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah yang diselenggarakan Program Studi Akuntansi Syariah; bersertifikat Nomor B.808/Un.13/FEBI/PP.00.9/12/2026.',
         ],
         img: '/shots/talk-febi-2026',
         w: 550,
@@ -777,6 +780,7 @@ const id: Dict = {
     intro: 'Dokumen resmi dari penyelenggara. Nomor induk pribadi pada sertifikat disamarkan.',
     open: 'Lihat ukuran penuh',
     items: [
+      { title: 'Pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah', issuer: 'Program Studi Akuntansi Syariah, Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang', date: '19 November 2026', number: 'B.808/Un.13/FEBI/PP.00.9/12/2026', img: '/img/cert-pemateri-aks', w: 1100, h: 778, alt: 'Sertifikat penghargaan untuk Aldo Rizona sebagai pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah.' },
       { title: 'Finalis OASE III PTKIN 2026, Teknologi Produk Halal dan Ketahanan Pangan Halal', issuer: 'Kementerian Agama Republik Indonesia', date: '7 November 2026', number: '712/Dt.I.III/PP.01/11/2026', img: '/img/cert-oase', w: 1100, h: 777, alt: 'Sertifikat finalis OASE III PTKIN 2026 atas nama Aldo Rizona.' },
       { title: 'Magang dan Praktek Peradilan', issuer: 'Pengadilan Agama Solok', date: '3 Maret 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Sertifikat magang dan praktek peradilan dari Pengadilan Agama Solok.' },
       { title: 'Magang Advokat', issuer: 'Kantor Hukum An-Najda Consultant', date: 'Juli 2024', number: '004/KH-AC/X-2024', img: '/img/cert-annajda', w: 702, h: 477, alt: 'Sertifikat magang advokat dari Kantor Hukum An-Najda Consultant.' },
