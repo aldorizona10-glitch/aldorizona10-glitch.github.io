@@ -7,6 +7,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const x = t(lang).experience;
+const total = x.items.length;
+// Numbered in the order things happened: the oldest entry is 01.
+const num = (i: number) => String(total - i).padStart(2, '0');
 ---
 
 <section class="sec exp" id="experience" aria-labelledby="experience-title">
@@ -16,15 +19,16 @@ const x = t(lang).experience;
       <p class="sec__intro">{x.intro}</p>
     </header>
 
-    <ol class="timeline">
+    <ol class="journey" reversed>
       {
-        x.items.map((it) => (
-          <li class="job">
-            <div class="job__text">
-              <p class="job__when">{it.when}</p>
-              <h3 class="job__role">{it.role}</h3>
-              <p class="job__org">{it.org}</p>
-              <ul class="job__bullets">
+        x.items.map((it, i) => (
+          <li class={`jrow${it.img ? '' : ' jrow--noimg'}`}>
+            <p class="jrow__num" aria-hidden="true">{num(i)}</p>
+            <p class="jrow__when">{it.when}</p>
+            <div class="jrow__main">
+              <h3 class="jrow__role">{it.role}</h3>
+              <p class="jrow__org">{it.org}</p>
+              <ul class="jrow__bullets">
                 {it.bullets.map((b) => (
                   <li>{b}</li>
                 ))}
@@ -37,12 +41,14 @@ const x = t(lang).experience;
                 </p>
               )}
             </div>
-            <a class="job__photo" href={`${it.img}.jpg`} aria-label={it.alt}>
-              <picture>
-                <source srcset={`${it.img}.webp`} type="image/webp" />
-                <img src={`${it.img}.jpg`} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
-              </picture>
-            </a>
+            {it.img && (
+              <a class="jrow__thumb" href={`${it.img}.jpg`} aria-label={it.alt}>
+                <picture>
+                  <source srcset={`${it.img}.webp`} type="image/webp" />
+                  <img src={`${it.img}.jpg`} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+                </picture>
+              </a>
+            )}
           </li>
         ))
       }

@@ -18,6 +18,23 @@ type Dict = {
     intro: string;
     ctaWork: string;
     ctaEmail: string;
+    status: string;
+    place: string;
+    tz: string;
+  };
+  fields: {
+    title: string;
+    intro: string;
+    items: {
+      id: string;
+      label: string;
+      text: string;
+      evidence: { text: string; href?: string }[];
+      img: string;
+      w: number;
+      h: number;
+      alt: string;
+    }[];
   };
   replay: {
     title: string;
@@ -88,10 +105,10 @@ type Dict = {
       org: string;
       when: string;
       bullets: string[];
-      img: string;
-      w: number;
-      h: number;
-      alt: string;
+      img?: string;
+      w?: number;
+      h?: number;
+      alt?: string;
       links?: { label: string; href: string }[];
     }[];
   };
@@ -139,6 +156,7 @@ const en: Dict = {
     details: 'Show details',
   },
   nav: {
+    fields: 'Focus',
     about: 'Profile',
     experience: 'Experience',
     work: 'Projects',
@@ -154,6 +172,71 @@ const en: Dict = {
       'Constitutional Law graduate who reads regulations closely and maps compliance risk, in documents and in digital systems. Hands-on experience at a religious court and a law office, active in bug bounty programs, and uses AI to automate work.',
     ctaWork: 'See experience',
     ctaEmail: 'Email me',
+    status: 'Open to work',
+    place: 'Padang',
+    tz: 'WIB',
+  },
+  fields: {
+    title: 'What I work on',
+    intro: 'Each file holds what I did and where you can check it.',
+    items: [
+      {
+        id: 'law',
+        label: 'Law and compliance',
+        text: 'Field practice at the Religious Court of Solok and an internship at the An-Najda Consultant law office. The habit I carry from law into every job: read the rules and look for what they forgot to cover.',
+        evidence: [
+          { text: 'Court practice certificate, Pengadilan Agama Solok (2025)', href: '#certificates' },
+          { text: 'Advocate internship certificate No. 004/KH-AC/X-2024', href: '#certificates' },
+          { text: 'Bachelor of Laws (S.H.), Constitutional Law, UIN Imam Bonjol Padang, GPA 3.40' },
+        ],
+        img: '/img/cert-pasolok',
+        w: 1100,
+        h: 778,
+        alt: 'Internship and judicial practice certificate from Pengadilan Agama Solok.',
+      },
+      {
+        id: 'security',
+        label: 'Application security',
+        text: 'I test access control in web applications and report what I find through official bug bounty programs.',
+        evidence: [
+          { text: 'US$2,500 bounty from X/xAI for an IDOR in Grok (HackerOne, January 2026)', href: '#security' },
+          { text: 'Denial-of-service report on ONNX, published on huntr (December 2025)', href: '#security' },
+        ],
+        img: '/img/exp-bugbounty',
+        w: 900,
+        h: 689,
+        alt: 'HackerOne record of the resolved Grok report.',
+      },
+      {
+        id: 'ai',
+        label: 'AI and automation',
+        text: 'I write the spec, direct AI agents to write the code, then test and fix the result until it is ready to use.',
+        evidence: [
+          { text: 'ranjapi.com, the halal traceability platform of a national finalist team at OASE III PTKIN 2026', href: '#work' },
+          { text: 'Rapikan and handoff, tools that wait for a person to approve before they act', href: '#work' },
+          { text: '8 pull requests merged into WordPress Presence API and TestSprite CLI', href: '#open-source' },
+          { text: 'Six websites for small local businesses (2025)' },
+        ],
+        img: '/img/proj-ranjapi',
+        w: 1000,
+        h: 625,
+        alt: 'The RANJAPI halal traceability platform.',
+      },
+      {
+        id: 'speaking',
+        label: 'Speaking',
+        text: 'I deliver training on using AI for academic writing at the Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang.',
+        evidence: [
+          { text: 'Two sessions on 17 and 19 November 2026, with more than 100 and about 80 participants' },
+          { text: 'Speaker certificate from the Islamic Accounting Study Program (B.808/Un.13/FEBI/PP.00.9/12/2026)', href: '#certificates' },
+          { text: 'Material on responsible AI governance, prepared for a FEBI lecturer to deliver' },
+        ],
+        img: '/shots/talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona speaking in front of a slide titled AI sebagai Asisten Mahasiswa.',
+      },
+    ],
   },
   replay: {
     title: 'Rapikan, replayed',
@@ -303,7 +386,7 @@ const en: Dict = {
     pressLink: 'Read the feature',
   },
   profile: {
-    role: 'Law graduate · Compliance and Data Protection · Cybersecurity · AI & Automation',
+    role: 'Law graduate who researches application security and builds work tools with AI.',
     facts: [
       { label: 'Based in', value: 'Padang, West Sumatra, Indonesia' },
       { label: 'Education', value: 'S.H., Constitutional Law, UIN Imam Bonjol Padang, 2026' },
@@ -403,6 +486,16 @@ const en: Dict = {
         h: 477,
         alt: 'Advocate internship certificate from Kantor Hukum An-Najda Consultant.',
       },
+      {
+        role: 'Bachelor of Laws (S.H.), Constitutional Law',
+        org: 'Faculty of Sharia, UIN Imam Bonjol Padang',
+        when: '2022 to 2026',
+        bullets: [
+          'GPA 3.40 out of 4.00.',
+          'Passed the thesis defense (munaqasyah) on 16 September 2026.',
+          'Equipment coordinator for the 51st community service program (KKN) in Kinali, West Pasaman, July to August 2025.',
+        ],
+      },
     ],
   },
   achievements: {
@@ -476,6 +569,7 @@ const id: Dict = {
     details: 'Lihat detail',
   },
   nav: {
+    fields: 'Bidang',
     about: 'Profil',
     experience: 'Pengalaman',
     work: 'Proyek',
@@ -488,9 +582,74 @@ const id: Dict = {
   hero: {
     lines: ['Aldo', 'Rizona'],
     intro:
-      'Lulusan Hukum Tata Negara yang terbiasa menelaah peraturan secara cermat dan memetakan risiko kepatuhan, baik pada dokumen maupun sistem digital. Berpengalaman praktik di pengadilan agama dan kantor advokat, aktif di program bug bounty, dan memanfaatkan AI untuk mengotomatisasi pekerjaan.',
+      'Lulusan Hukum Tata Negara yang terbiasa menelaah peraturan secara cermat dan memetakan risiko kepatuhan, baik pada dokumen maupun sistem digital. Berpengalaman praktik di pengadilan agama dan kantor advokat, aktif di program <i lang="en">bug bounty</i>, dan memanfaatkan AI untuk mengotomatisasi pekerjaan.',
     ctaWork: 'Lihat pengalaman',
     ctaEmail: 'Kirim email',
+    status: 'Terbuka untuk peluang kerja',
+    place: 'Padang',
+    tz: 'WIB',
+  },
+  fields: {
+    title: 'Bidang yang saya tekuni',
+    intro: 'Setiap berkas berisi apa yang saya kerjakan dan tempat buktinya dapat diperiksa.',
+    items: [
+      {
+        id: 'law',
+        label: 'Hukum dan kepatuhan',
+        text: 'Praktik kerja lapangan di Pengadilan Agama Solok dan magang di Kantor Hukum An-Najda Consultant. Kebiasaan dari ilmu hukum yang saya bawa ke setiap pekerjaan: membaca aturan untuk menemukan hal yang luput diatur.',
+        evidence: [
+          { text: 'Sertifikat praktik peradilan, Pengadilan Agama Solok (2025)', href: '#certificates' },
+          { text: 'Sertifikat magang advokat Nomor 004/KH-AC/X-2024', href: '#certificates' },
+          { text: 'Sarjana Hukum (S.H.), Hukum Tata Negara, UIN Imam Bonjol Padang, IPK 3,40' },
+        ],
+        img: '/img/cert-pasolok',
+        w: 1100,
+        h: 778,
+        alt: 'Sertifikat magang dan praktik peradilan dari Pengadilan Agama Solok.',
+      },
+      {
+        id: 'security',
+        label: 'Keamanan aplikasi',
+        text: 'Saya menguji kontrol akses pada aplikasi web, lalu melaporkan temuan melalui jalur resmi program <i lang="en">bug bounty</i>.',
+        evidence: [
+          { text: 'Imbalan US$2.500 dari X/xAI atas kerentanan IDOR pada Grok (HackerOne, Januari 2026)', href: '#security' },
+          { text: 'Laporan <i lang="en">denial-of-service</i> pada ONNX, dipublikasikan di huntr (Desember 2025)', href: '#security' },
+        ],
+        img: '/img/exp-bugbounty',
+        w: 900,
+        h: 689,
+        alt: 'Catatan HackerOne untuk laporan Grok yang sudah selesai.',
+      },
+      {
+        id: 'ai',
+        label: 'AI dan otomasi',
+        text: 'Saya menyusun spesifikasi, mengarahkan agen AI menulis kode, lalu menguji dan memperbaiki hasilnya hingga siap dipakai.',
+        evidence: [
+          { text: 'ranjapi.com, platform ketertelusuran halal milik tim finalis nasional OASE III PTKIN 2026', href: '#work' },
+          { text: 'Rapikan dan handoff, alat yang menunggu persetujuan manusia sebelum bertindak', href: '#work' },
+          { text: 'Delapan <i lang="en">pull request</i> diterima di WordPress Presence API dan TestSprite CLI', href: '#open-source' },
+          { text: 'Enam situs web untuk pelaku UMKM (2025)' },
+        ],
+        img: '/img/proj-ranjapi',
+        w: 1000,
+        h: 625,
+        alt: 'Platform ketertelusuran halal RANJAPI.',
+      },
+      {
+        id: 'speaking',
+        label: 'Pemateri',
+        text: 'Saya menyampaikan pelatihan pemanfaatan AI untuk penulisan karya ilmiah di Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang.',
+        evidence: [
+          { text: 'Dua sesi pada 17 dan 19 November 2026, diikuti lebih dari 100 dan sekitar 80 peserta' },
+          { text: 'Sertifikat pemateri dari Program Studi Akuntansi Syariah (Nomor B.808/Un.13/FEBI/PP.00.9/12/2026)', href: '#certificates' },
+          { text: 'Materi subtema tata kelola AI yang disusun untuk dibawakan dosen FEBI' },
+        ],
+        img: '/shots/talk-febi-2026',
+        w: 550,
+        h: 625,
+        alt: 'Aldo Rizona menyampaikan materi di depan slide berjudul AI sebagai Asisten Mahasiswa.',
+      },
+    ],
   },
   replay: {
     title: 'Rapikan, diputar ulang',
@@ -640,7 +799,7 @@ const id: Dict = {
     pressLink: 'Baca liputannya',
   },
   profile: {
-    role: 'Sarjana Hukum · Kepatuhan dan Pelindungan Data · Keamanan Siber · AI & Automation',
+    role: 'Sarjana hukum yang meneliti keamanan aplikasi dan membangun alat kerja dengan AI.',
     facts: [
       { label: 'Domisili', value: 'Padang, Sumatera Barat' },
       { label: 'Pendidikan', value: 'S.H., Hukum Tata Negara, UIN Imam Bonjol Padang, 2026' },
@@ -724,7 +883,7 @@ const id: Dict = {
         img: '/img/cert-pasolok',
         w: 1100,
         h: 778,
-        alt: 'Sertifikat magang dan praktek peradilan dari Pengadilan Agama Solok.',
+        alt: 'Sertifikat magang dan praktik peradilan dari Pengadilan Agama Solok.',
       },
       {
         role: 'Magang Advokat',
@@ -739,6 +898,16 @@ const id: Dict = {
         w: 702,
         h: 477,
         alt: 'Sertifikat magang advokat dari Kantor Hukum An-Najda Consultant.',
+      },
+      {
+        role: 'Sarjana Hukum (S.H.), Hukum Tata Negara',
+        org: 'Fakultas Syariah, UIN Imam Bonjol Padang',
+        when: '2022 sampai 2026',
+        bullets: [
+          'IPK 3,40 dari 4,00.',
+          'Lulus sidang munaqasyah pada 16 September 2026.',
+          'Koordinator Perlengkapan KKN Periode ke-51 di Kecamatan Kinali, Kabupaten Pasaman Barat, Juli sampai Agustus 2025.',
+        ],
       },
     ],
   },
@@ -782,7 +951,7 @@ const id: Dict = {
     items: [
       { title: 'Pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah', issuer: 'Program Studi Akuntansi Syariah, Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang', date: '19 November 2026', number: 'B.808/Un.13/FEBI/PP.00.9/12/2026', img: '/img/cert-pemateri-aks', w: 1100, h: 778, alt: 'Sertifikat penghargaan untuk Aldo Rizona sebagai pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah.' },
       { title: 'Finalis OASE III PTKIN 2026, Teknologi Produk Halal dan Ketahanan Pangan Halal', issuer: 'Kementerian Agama Republik Indonesia', date: '7 November 2026', number: '712/Dt.I.III/PP.01/11/2026', img: '/img/cert-oase', w: 1100, h: 777, alt: 'Sertifikat finalis OASE III PTKIN 2026 atas nama Aldo Rizona.' },
-      { title: 'Magang dan Praktek Peradilan', issuer: 'Pengadilan Agama Solok', date: '3 Maret 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Sertifikat magang dan praktek peradilan dari Pengadilan Agama Solok.' },
+      { title: 'Magang dan Praktek Peradilan', issuer: 'Pengadilan Agama Solok', date: '3 Maret 2025', img: '/img/cert-pasolok', w: 1100, h: 778, alt: 'Sertifikat magang dan praktik peradilan dari Pengadilan Agama Solok.' },
       { title: 'Magang Advokat', issuer: 'Kantor Hukum An-Najda Consultant', date: 'Juli 2024', number: '004/KH-AC/X-2024', img: '/img/cert-annajda', w: 702, h: 477, alt: 'Sertifikat magang advokat dari Kantor Hukum An-Najda Consultant.' },
     ],
   },

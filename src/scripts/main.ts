@@ -355,3 +355,54 @@ if (!reduce && stretchers.length) {
   window.addEventListener('resize', queue);
   update();
 }
+
+/* ---------- local time in Padang ---------- */
+
+const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+if (clock) {
+  const fmt = new Intl.DateTimeFormat(clock.dataset.locale || 'en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Jakarta',
+  });
+  const tick = () => {
+    const now = new Date();
+    clock.textContent = fmt.format(now);
+    clock.dateTime = now.toISOString();
+  };
+  tick();
+  setInterval(tick, 15000);
+}
+
+/* ---------- field files: tabs with arrow-key support ---------- */
+
+document.querySelectorAll<HTMLElement>('[data-files]').forEach((box) => {
+  const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+  box.classList.add('is-tabbed');
+  const select = (i: number, focus = false) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      let n = -1;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') n = 0;
+      else if (k === 'End') n = tabs.length - 1;
+      if (n < 0) return;
+      e.preventDefault();
+      select(n, true);
+    });
+  });
+  select(0);
+});

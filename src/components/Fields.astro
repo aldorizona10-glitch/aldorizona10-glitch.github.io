@@ -1,0 +1,61 @@
+---
+import { t } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = t(lang).fields;
+---
+
+<section class="sec fields" id="fields" aria-labelledby="fields-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="sec__title" id="fields-title" data-stretch>{f.title}</h2>
+      <p class="sec__intro">{f.intro}</p>
+    </header>
+
+    <div class="files" data-files>
+      <div class="files__tabs" role="tablist" aria-labelledby="fields-title">
+        {
+          f.items.map((it, i) => (
+            <button
+              class="files__tab"
+              type="button"
+              role="tab"
+              id={`file-tab-${it.id}`}
+              aria-controls={`file-${it.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {it.label}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        f.items.map((it) => (
+          <div class="files__sheet" role="tabpanel" id={`file-${it.id}`} aria-labelledby={`file-tab-${it.id}`} tabindex="0">
+            <div class="files__text">
+              <h3 class="files__label">{it.label}</h3>
+              <p class="files__lead" set:html={it.text} />
+              <ul class="files__evidence">
+                {it.evidence.map((e) => (
+                  <li>{e.href ? <a href={e.href} set:html={e.text} /> : <span set:html={e.text} />}</li>
+                ))}
+              </ul>
+            </div>
+            <a class="files__img" href={`${it.img}.jpg`} aria-label={it.alt}>
+              <picture>
+                <source srcset={`${it.img}.webp`} type="image/webp" />
+                <img src={`${it.img}.jpg`} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+              </picture>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

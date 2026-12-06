@@ -13,10 +13,16 @@ const proofHref = (k: 'hackerone' | 'wpMergedSearch' | 'wordpress' | 'ranjapi') 
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero__grid hero__grid--profile">
-    <div class="hero__copy">
-      <p class="hero__role">{pr.role}</p>
-      <h1 class="hero__title" id="hero-title">
+  <div class="wrap">
+    <div class="hero__status">
+      <p class="avail"><span class="avail__dot" aria-hidden="true"></span>{c.hero.status}</p>
+      <p class="clock">
+        {c.hero.place} <time data-clock data-locale={lang === 'id' ? 'id-ID' : 'en-GB'}>&nbsp;</time> {c.hero.tz}
+      </p>
+    </div>
+
+    <div class="hero__stage">
+      <h1 class="hero__name" id="hero-title">
         {
           c.hero.lines.map((line, i) => (
             <span class="line">
@@ -27,34 +33,36 @@ const proofHref = (k: 'hackerone' | 'wpMergedSearch' | 'wordpress' | 'ranjapi') 
           ))
         }
       </h1>
-      <p class="hero__intro">{c.hero.intro}</p>
-      <dl class="hero__facts">
-        {
-          pr.facts.map((f) => (
-            <div>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="hero__cta">
-        <a class="btn btn--ink" href={profile.cv} data-magnetic><span>{pr.ctaCv}</span></a>
-        <a class="btn btn--line" href="#experience" data-magnetic><span>{c.hero.ctaWork}</span></a>
-        <a class="btn btn--line" href={`mailto:${profile.email}`} data-magnetic><span>{c.hero.ctaEmail}</span></a>
-        <a class="btn btn--line" href={profile.linkedin} data-magnetic><span>{pr.ctaLinkedin}</span></a>
+
+      <figure class="hero__portrait">
+        <picture>
+          <source srcset="/img/portrait-cut.webp" type="image/webp" />
+          <img src="/img/portrait-cut.png" alt={pr.photoAlt} width="924" height="1100" fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+
+      <div class="hero__copy">
+        <p class="hero__role">{pr.role}</p>
+        <p class="hero__intro" set:html={c.hero.intro} />
+        <div class="hero__cta">
+          <a class="btn btn--ink" href={profile.cv} data-magnetic><span>{pr.ctaCv}</span></a>
+          <a class="btn btn--line" href={`mailto:${profile.email}`} data-magnetic><span>{c.hero.ctaEmail}</span></a>
+          <a class="btn btn--line" href={profile.linkedin} data-magnetic><span>{pr.ctaLinkedin}</span></a>
+        </div>
       </div>
     </div>
 
-    <figure class="hero__photo">
-      <picture>
-        <source srcset="/img/profile.webp" type="image/webp" />
-        <img src="/img/profile.jpg" alt={pr.photoAlt} width="560" height="699" fetchpriority="high" decoding="async" />
-      </picture>
-    </figure>
-  </div>
+    <dl class="hero__facts">
+      {
+        pr.facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
-  <div class="wrap">
     <ul class="proof proof--4">
       {
         c.proof.map((p) => (

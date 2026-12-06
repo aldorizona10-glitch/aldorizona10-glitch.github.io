@@ -8,7 +8,7 @@ export function homeFor(lang: Lang): string {
 }
 
 /** Sections on the single page, in reading order. */
-export const SECTIONS = ['about', 'experience', 'work', 'security', 'open-source', 'achievements', 'certificates'] as const;
+export const SECTIONS = ['fields', 'about', 'experience', 'work', 'security', 'open-source', 'achievements', 'certificates'] as const;
 export type SectionId = (typeof SECTIONS)[number];
 
 export const LANG_LABEL: Record<Lang, string> = { en: 'EN', id: 'ID' };
