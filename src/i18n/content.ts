@@ -533,7 +533,7 @@ const en: Dict = {
   },
   certificates: {
     title: 'Certificates',
-    intro: 'Official documents from the issuers. Personal ID numbers are blurred.',
+    intro: 'Official documents from the issuers, shown as issued.',
     open: 'Open full size',
     items: [
       { title: 'Speaker, Scientific Article Writing Training for Islamic Accounting Students (Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah)', issuer: 'Islamic Accounting Study Program, Faculty of Islamic Economics and Business, UIN Imam Bonjol Padang', date: '19 November 2026', number: 'B.808/Un.13/FEBI/PP.00.9/12/2026', img: '/img/cert-pemateri-aks', w: 1100, h: 778, alt: 'Certificate of appreciation naming Aldo Rizona as speaker at the scientific article writing training for Islamic Accounting students.' },
@@ -946,7 +946,7 @@ const id: Dict = {
   },
   certificates: {
     title: 'Sertifikat',
-    intro: 'Dokumen resmi dari penyelenggara. Nomor induk pribadi pada sertifikat disamarkan.',
+    intro: 'Dokumen resmi dari penyelenggara, ditampilkan sesuai aslinya.',
     open: 'Lihat ukuran penuh',
     items: [
       { title: 'Pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah', issuer: 'Program Studi Akuntansi Syariah, Fakultas Ekonomi dan Bisnis Islam, UIN Imam Bonjol Padang', date: '19 November 2026', number: 'B.808/Un.13/FEBI/PP.00.9/12/2026', img: '/img/cert-pemateri-aks', w: 1100, h: 778, alt: 'Sertifikat penghargaan untuk Aldo Rizona sebagai pemateri Pelatihan Penulisan Artikel Ilmiah Mahasiswa Akuntansi Syariah.' },
