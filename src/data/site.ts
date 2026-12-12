@@ -23,7 +23,7 @@ export const profile = {
     'https://github.com/WordPress/presence-api/pulls?q=is%3Apr+author%3Aaldorizona10-glitch+is%3Amerged',
   reworkFeature: 'https://www.instagram.com/p/DbBAZLeGGv6/',
   siteUrl: 'https://aldorizona10-glitch.github.io',
-  cv: 'https://drive.google.com/file/d/1JbH13hu3dHJaToKT6CWAkoXLOyy0HbCZ/view',
+  cv: 'https://drive.google.com/file/d/15yl3zHlwCaYEhpxiTabs5tHmhlzTPrpD/view',
   ranjapi: 'https://ranjapi.com',
 };
 
