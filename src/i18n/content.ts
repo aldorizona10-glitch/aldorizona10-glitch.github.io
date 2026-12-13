@@ -504,11 +504,11 @@ const en: Dict = {
     highlights: [
       {
         title: 'National finalist, OASE III PTKIN 2026',
-        text: 'Halal Product Technology and Food Security track, with Team RANJAPI. Third place in the national preliminary round (announced 27 October 2026), then one of eight finalist teams. 54 universities took part.',
+        text: 'Halal Product Technology and Food Security track, with Team RANJAPI. Passed the national preliminary round (results announced 27 October 2026) as one of eight finalist teams, then presented in the final in Yogyakarta. 54 universities took part.',
         img: '/img/ach-oase-penyisihan',
         w: 900,
         h: 762,
-        alt: 'Official OASE announcement of the preliminary round results, with UIN Imam Bonjol Padang in third place.',
+        alt: 'Official OASE announcement of the eight teams that passed the preliminary round, including UIN Imam Bonjol Padang.',
         link: { label: 'Tribun Padang coverage', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
       },
       {
@@ -917,11 +917,11 @@ const id: Dict = {
     highlights: [
       {
         title: 'Finalis Nasional OASE III PTKIN 2026',
-        text: 'Bidang Teknologi Produk Halal dan Ketahanan Pangan Halal, bersama Tim RANJAPI. Peringkat 3 seleksi penyisihan nasional (diumumkan 27 Oktober 2026), lalu satu dari delapan tim finalis. Ajang ini diikuti 54 PTKIN.',
+        text: 'Bidang Teknologi Produk Halal dan Ketahanan Pangan Halal, bersama Tim RANJAPI. Lolos seleksi penyisihan nasional (diumumkan 27 Oktober 2026) sebagai satu dari delapan tim finalis, lalu presentasi di babak final di Yogyakarta. Ajang ini diikuti 54 PTKIN.',
         img: '/img/ach-oase-penyisihan',
         w: 900,
         h: 762,
-        alt: 'Pengumuman resmi OASE hasil seleksi penyisihan, dengan UIN Imam Bonjol Padang di peringkat 3.',
+        alt: 'Pengumuman resmi OASE tentang delapan tim yang lolos seleksi penyisihan, termasuk UIN Imam Bonjol Padang.',
         link: { label: 'Liputan Tribun Padang', href: 'https://padang.tribunnews.com/sumatera-barat/180386/uin-imam-bonjol-padang-perkenalkan-inovasi-ranjapi-di-ajang-oase-2026' },
       },
       {
