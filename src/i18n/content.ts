@@ -95,7 +95,6 @@ type Dict = {
   profile: {
     role: string;
     facts: { label: string; value: string }[];
-    ctaCv: string;
     ctaLinkedin: string;
     photoAlt: string;
   };
@@ -397,7 +396,6 @@ const en: Dict = {
       { label: 'GPA', value: '3.40 / 4.00' },
       { label: 'Focus', value: 'Compliance, data protection, security research, AI and automation' },
     ],
-    ctaCv: 'View CV',
     ctaLinkedin: 'LinkedIn',
     photoAlt: 'Formal portrait of Aldo Rizona.',
   },
@@ -812,7 +810,6 @@ const id: Dict = {
       { label: 'IPK', value: '3,40 / 4,00' },
       { label: 'Fokus', value: 'Kepatuhan, pelindungan data, riset keamanan, AI dan otomasi' },
     ],
-    ctaCv: 'Lihat CV',
     ctaLinkedin: 'LinkedIn',
     photoAlt: 'Foto formal Aldo Rizona.',
   },
