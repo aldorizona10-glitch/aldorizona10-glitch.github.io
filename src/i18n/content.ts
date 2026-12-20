@@ -79,6 +79,8 @@ type Dict = {
     sealed: string;
     xai: { award: string; summary: string; severity: string; class: string; reported: string; status: string; verify: string };
     onnx: { award: string; summary: string; severity: string; class: string; reported: string; status: string; verify: string };
+    toolsTitle: string;
+    tools: string[];
   };
   about: {
     title: string;
@@ -366,6 +368,8 @@ const en: Dict = {
       status: 'Public on huntr',
       verify: 'Read the report on huntr',
     },
+    toolsTitle: 'Tools I test with',
+    tools: ['Burp Suite', 'Postman', 'Docker'],
   },
   about: {
     title: 'I read systems the way I read statutes.',
@@ -779,6 +783,8 @@ const id: Dict = {
       status: 'Publik di huntr',
       verify: 'Baca laporannya di huntr',
     },
+    toolsTitle: 'Alat yang saya pakai untuk pengujian',
+    tools: ['Burp Suite', 'Postman', 'Docker'],
   },
   about: {
     title: 'Saya membaca sistem seperti membaca undang-undang.',
