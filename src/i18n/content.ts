@@ -518,8 +518,8 @@ const en: Dict = {
         items: ['Application security', 'Vulnerability research', 'Bug bounty', 'Burp Suite', 'Postman', 'Docker'],
       },
       {
-        label: 'AI',
-        items: ['Prompt engineering', 'AI agents', 'Workflow automation', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+        label: 'AI and automation',
+        items: ['Large language models (LLM)', 'Automation systems', 'AI agents', 'Prompt engineering', 'Workflow automation', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
       },
       {
         label: 'Code',
@@ -956,8 +956,8 @@ const id: Dict = {
         items: ['Keamanan aplikasi', 'Riset kerentanan', 'Bug bounty', 'Burp Suite', 'Postman', 'Docker'],
       },
       {
-        label: 'AI',
-        items: ['Prompt engineering', 'Agen AI', 'Otomasi alur kerja', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+        label: 'AI dan otomasi',
+        items: ['Large language model (LLM)', 'Sistem otomasi (automation system)', 'Agen AI', 'Prompt engineering', 'Otomasi alur kerja', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
       },
       {
         label: 'Pemrograman',
