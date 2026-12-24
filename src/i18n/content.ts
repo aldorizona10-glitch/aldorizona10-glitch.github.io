@@ -519,7 +519,7 @@ const en: Dict = {
       },
       {
         label: 'AI and automation',
-        items: ['Artificial intelligence (AI)', 'Large language models (LLM)', 'Automation systems', 'AI agents', 'Prompt engineering', 'Workflow automation', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+        items: ['Artificial intelligence (AI)', 'Large language models (LLM)', 'Automation systems', 'AI agents', 'Prompt engineering', 'Workflow automation', 'Claude', 'Claude API', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'DeepSeek', 'OpenCode', '9Router', 'Grok', 'Lovable', 'Kling AI'],
       },
       {
         label: 'Code',
@@ -957,7 +957,7 @@ const id: Dict = {
       },
       {
         label: 'AI dan otomasi',
-        items: ['Artificial intelligence (AI)', 'Large language model (LLM)', 'Sistem otomasi (automation system)', 'Agen AI', 'Prompt engineering', 'Otomasi alur kerja', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+        items: ['Artificial intelligence (AI)', 'Large language model (LLM)', 'Sistem otomasi (automation system)', 'Agen AI', 'Prompt engineering', 'Otomasi alur kerja', 'Claude', 'Claude API', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'DeepSeek', 'OpenCode', '9Router', 'Grok', 'Lovable', 'Kling AI'],
       },
       {
         label: 'Pemrograman',
