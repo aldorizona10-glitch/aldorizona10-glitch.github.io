@@ -1,0 +1,34 @@
+---
+import { t } from '../i18n/content';
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang).skills;
+---
+
+<section class="sec skills" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="sec__title" id="skills-title" data-stretch>{s.title}</h2>
+      <p class="sec__intro">{s.intro}</p>
+    </header>
+
+    <div class="skills__rows">
+      {
+        s.groups.map((g) => (
+          <div class="skills__row">
+            <h3 class="skills__label">{g.label}</h3>
+            <ul class="skills__list">
+              {g.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

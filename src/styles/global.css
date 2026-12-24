@@ -748,6 +748,39 @@ a {
   margin-top: 28px;
 }
 
+/* ---------- skills ---------- */
+
+.skills__rows {
+  border-top: 2px solid var(--ink);
+}
+.skills__row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 8px clamp(20px, 4vw, 64px);
+  align-items: baseline;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.skills__label {
+  font-size: var(--step-1);
+  font-weight: 750;
+}
+.skills__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+@media (max-width: 720px) {
+  .skills__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- work ---------- */
 
 .projects {

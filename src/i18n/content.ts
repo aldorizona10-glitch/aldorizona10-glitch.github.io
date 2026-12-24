@@ -113,6 +113,11 @@ type Dict = {
       links?: { label: string; href: string }[];
     }[];
   };
+  skills: {
+    title: string;
+    intro: string;
+    groups: { label: string; items: string[] }[];
+  };
   achievements: {
     title: string;
     intro: string;
@@ -498,6 +503,30 @@ const en: Dict = {
           'Equipment coordinator for the 51st community service program (KKN) in Kinali, West Pasaman, July to August 2025.',
         ],
       },
+    ],
+  },
+  skills: {
+    title: 'Skills, tools and languages',
+    intro: 'What I work with. The code is written with AI coding agents under my direction.',
+    groups: [
+      {
+        label: 'Law',
+        items: ['Constitutional law', 'Legal research', 'Legal writing', 'Regulatory analysis', 'Compliance', 'Personal data protection'],
+      },
+      {
+        label: 'Security',
+        items: ['Application security', 'Vulnerability research', 'Bug bounty', 'Burp Suite', 'Postman', 'Docker'],
+      },
+      {
+        label: 'AI',
+        items: ['Prompt engineering', 'AI agents', 'Workflow automation', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+      },
+      {
+        label: 'Code',
+        items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'FastAPI', 'Next.js', 'PostgreSQL', 'MySQL', 'Git', 'GitHub', 'WordPress'],
+      },
+      { label: 'Office', items: ['Microsoft Word', 'Microsoft Excel', 'Spreadsheets'] },
+      { label: 'Languages', items: ['Indonesian (native)', 'English (basic, reading)'] },
     ],
   },
   achievements: {
@@ -912,6 +941,30 @@ const id: Dict = {
           'Koordinator Perlengkapan KKN Periode ke-51 di Kecamatan Kinali, Kabupaten Pasaman Barat, Juli sampai Agustus 2025.',
         ],
       },
+    ],
+  },
+  skills: {
+    title: 'Keahlian, alat, dan bahasa',
+    intro: 'Yang saya pakai untuk bekerja. Kodenya ditulis dengan agen AI di bawah arahan saya.',
+    groups: [
+      {
+        label: 'Hukum',
+        items: ['Hukum tata negara', 'Riset hukum', 'Penulisan hukum', 'Analisis regulasi', 'Kepatuhan', 'Pelindungan data pribadi'],
+      },
+      {
+        label: 'Keamanan',
+        items: ['Keamanan aplikasi', 'Riset kerentanan', 'Bug bounty', 'Burp Suite', 'Postman', 'Docker'],
+      },
+      {
+        label: 'AI',
+        items: ['Prompt engineering', 'Agen AI', 'Otomasi alur kerja', 'Claude', 'Claude Code', 'ChatGPT', 'OpenAI Codex', 'Google Gemini', 'Google Antigravity', 'Grok', 'Lovable', 'Kling AI'],
+      },
+      {
+        label: 'Pemrograman',
+        items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'FastAPI', 'Next.js', 'PostgreSQL', 'MySQL', 'Git', 'GitHub', 'WordPress'],
+      },
+      { label: 'Perkantoran', items: ['Microsoft Word', 'Microsoft Excel', 'Spreadsheet'] },
+      { label: 'Bahasa', items: ['Indonesia (bahasa ibu)', 'Inggris (dasar, membaca)'] },
     ],
   },
   achievements: {
